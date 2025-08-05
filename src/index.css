@@ -1,0 +1,326 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* PRO HEALTH MEDICAL DESIGN SYSTEM - Ultra Premium */
+
+@layer base {
+  :root {
+    /* MASTER COLOR PALETTE - Medical Grade */
+    
+    /* Primary Medical Colors */
+    --royal-medical-blue: 236 73% 63%;     /* #4C5FD5 - Trust, authority */
+    --deep-navy: 228 76% 33%;              /* #1E3A8A - Professional depth */
+    --medical-teal: 191 85% 56%;           /* #22D3EE - Health, vitality */
+    
+    /* Secondary Medical Palette */
+    --healing-purple: 244 79% 67%;         /* #6366F1 - Premium care */
+    --soft-lavender: 249 58% 93%;          /* #E8E4F8 - Calming backgrounds */
+    --success-green: 158 64% 52%;          /* #10B981 - Positive outcomes */
+    --clean-silver: 210 20% 98%;           /* #F8FAFC - Professional neutrality */
+    
+    /* Text Hierarchy */
+    --primary-text: 222 84% 5%;            /* #0F172A - Maximum contrast */
+    --secondary-text: 215 25% 27%;         /* #475569 - Supporting info */
+    --accent-text: 244 79% 67%;            /* #6366F1 - Links, highlights */
+    --success-text: 160 84% 39%;           /* #059669 - Confirmations */
+    --error-text: 0 84% 60%;               /* #DC2626 - Critical alerts */
+    
+    /* Medical Gradients */
+    --hero-gradient: linear-gradient(135deg, hsl(var(--royal-medical-blue)) 0%, hsl(var(--healing-purple)) 100%);
+    --cta-gradient: linear-gradient(90deg, hsl(var(--medical-teal)) 0%, hsl(var(--success-green)) 100%);
+    --section-gradient: linear-gradient(180deg, hsl(var(--clean-silver)) 0%, hsl(var(--background)) 100%);
+    --card-gradient: linear-gradient(145deg, hsl(var(--background)) 0%, hsl(var(--soft-lavender)) 100%);
+    
+    /* Shadow System */
+    --shadow-medical: 0 4px 20px hsl(var(--royal-medical-blue) / 0.15);
+    --shadow-elegant: 0 10px 30px -10px hsl(var(--royal-medical-blue) / 0.3);
+    --shadow-glow: 0 0 40px hsl(var(--medical-teal) / 0.2);
+    --shadow-lift: 0 8px 25px -5px hsl(var(--royal-medical-blue) / 0.25);
+    
+    /* Animation Timing Functions */
+    --medical-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --gentle-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --smooth-entry: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --professional-exit: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+    
+    /* Semantic Colors */
+    --background: 0 0% 100%;
+    --foreground: var(--primary-text);
+    --card: 0 0% 100%;
+    --card-foreground: var(--primary-text);
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--primary-text);
+    --primary: var(--royal-medical-blue);
+    --primary-foreground: 210 40% 98%;
+    --secondary: var(--soft-lavender);
+    --secondary-foreground: var(--primary-text);
+    --muted: var(--clean-silver);
+    --muted-foreground: var(--secondary-text);
+    --accent: var(--medical-teal);
+    --accent-foreground: 210 40% 98%;
+    --destructive: var(--error-text);
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: var(--royal-medical-blue);
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter antialiased scroll-smooth;
+  }
+}
+
+@layer components {
+  /* MASTER ANIMATION KEYFRAMES */
+  
+  /* Medical Grade Animations */
+  .animate-medical-pulse {
+    animation: medical-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .animate-gentle-float {
+    animation: gentle-float 3s ease-in-out infinite;
+  }
+  
+  .animate-fade-slide-up {
+    animation: fade-slide-up 0.8s var(--smooth-entry) forwards;
+  }
+  
+  .animate-scale-bounce {
+    animation: scale-bounce 0.6s var(--gentle-bounce) forwards;
+  }
+  
+  .animate-typewriter {
+    animation: typewriter 2s steps(40) forwards;
+  }
+  
+  .animate-gradient-shift {
+    animation: gradient-shift 3s ease-in-out infinite;
+  }
+  
+  .animate-count-up {
+    animation: count-up 2s var(--medical-ease) forwards;
+  }
+  
+  .animate-slide-in-stagger {
+    animation: slide-in-stagger 0.6s var(--smooth-entry) forwards;
+  }
+  
+  /* Interactive Hover Effects */
+  .hover-lift-medical {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  
+  .hover-lift-medical:hover {
+    @apply transform -translate-y-2 shadow-lg;
+  }
+  
+  .hover-glow {
+    @apply transition-all duration-300;
+  }
+  
+  .hover-glow:hover {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .hover-scale-gentle {
+    @apply transition-transform duration-300 ease-in-out;
+  }
+  
+  .hover-scale-gentle:hover {
+    @apply transform scale-105;
+  }
+  
+  /* Medical CTA Styles */
+  .btn-medical-primary {
+    @apply bg-gradient-to-r from-medical-teal to-success-green text-white font-semibold py-4 px-8 rounded-xl shadow-medical hover:shadow-lift transition-all duration-300 transform hover:scale-105;
+  }
+  
+  .btn-medical-secondary {
+    @apply border-2 border-primary text-primary bg-transparent font-semibold py-4 px-8 rounded-xl hover:bg-primary hover:text-primary-foreground transition-all duration-300;
+  }
+  
+  .btn-emergency {
+    @apply bg-destructive text-destructive-foreground font-bold py-3 px-6 rounded-lg animate-medical-pulse hover:animate-none hover:bg-red-700 transition-all duration-300;
+  }
+  
+  /* Card Styles */
+  .card-medical {
+    @apply bg-card border border-border rounded-2xl p-6 shadow-medical hover-lift-medical hover:shadow-elegant;
+  }
+  
+  .card-service {
+    @apply relative overflow-hidden rounded-2xl p-8 bg-gradient-to-br from-background to-secondary backdrop-blur-sm border border-border/20 hover-lift-medical hover:shadow-lift transition-all duration-500;
+  }
+  
+  /* Text Animations */
+  .text-reveal {
+    @apply opacity-0 transform translate-y-4;
+    animation: text-reveal 0.8s var(--smooth-entry) forwards;
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--medical-teal) / 0.5);
+  }
+  
+  /* Professional Navigation */
+  .nav-medical {
+    @apply backdrop-blur-lg bg-background/95 border-b border-border/20 shadow-medical;
+  }
+  
+  .nav-link {
+    @apply relative text-foreground hover:text-primary transition-colors duration-300 font-medium;
+  }
+  
+  .nav-link::after {
+    @apply content-[''] absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+  }
+  
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+}
+
+/* ANIMATION KEYFRAMES */
+@keyframes medical-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-bounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes text-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-stagger {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes progress {
+  from { 
+    width: 0%; 
+  }
+  to { 
+    width: 100%; 
+  }
+}
